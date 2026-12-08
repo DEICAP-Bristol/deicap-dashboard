@@ -52,11 +52,3 @@ The dashboard is built to hold several years of data, chosen from the **Year** m
    ```
 
 The new year then appears in the menu, and the latest year is selected by default.
-
-## Publishing to GitHub Pages
-
-`.github/workflows/publish.yml` renders the dashboard and publishes it to GitHub Pages on every push to `main`. It can also be run by hand from the **Actions** tab.
-
-One-time setup: in the GitHub repository, go to **Settings › Pages › Build and deployment** and set **Source** to **GitHub Actions**.
-
-The workflow uses the CSVs committed in `data/` and does not run the Python extraction, because the workbook is not in the repository. When the data changes, re-run the extraction locally and commit the updated CSVs. Only the rendered page, its libraries and the CSVs are published.
