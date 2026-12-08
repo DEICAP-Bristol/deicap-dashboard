@@ -1,0 +1,12 @@
+[project]
+name = "deicap-dashboard"
+version = "0.1.0"
+description = "Quarto dashboard for DEICAP: measuring the hidden carbon cost of digital research"
+readme = "README.md"
+authors = [
+    { name = "Rita Rasteiro",email = "rita.rasteiro@bristol.ac.uk", orcid = "0000-0002-4217-3060" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "openpyxl>=3.1.5",
+]

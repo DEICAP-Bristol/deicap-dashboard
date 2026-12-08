@@ -1,0 +1,69 @@
+# Render the Quarto dashboard and publish it to GitHub Pages.
+#
+# One-time setup in the GitHub repository:
+#   Settings > Pages > Build and deployment > Source: "GitHub Actions"
+#
+# The dashboard reads the committed CSVs in data/. The raw workbooks in
+# data/data_raw/ are gitignored, so the extraction can't run here: re-run
+# `uv run scripts/extract_data_young.py <workbook>` locally and commit the CSVs.
+
+name: Publish dashboard
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one deployment at a time; don't cancel a run that is already deploying.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.7.31
+
+      - name: Render dashboard
+        run: quarto render index.qmd
+
+      - name: Assemble site
+        # Only the rendered page, its libraries and the CSVs it loads are
+        # published; the raw workbook and source files are not.
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/
+          cp -r index_files _site/
+          cp data/*.csv _site/data/
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

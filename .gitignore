@@ -1,0 +1,9 @@
+CLAUDE.md
+.venv/
+.quarto/
+_site/
+index.html
+index_files/
+.DS_Store
+/.vscode
+/data/data_raw/Young_data.xlsx

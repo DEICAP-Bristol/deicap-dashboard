@@ -1,0 +1,11 @@
+dataset,year,breakdown,label,mwh
+Young 2021,2021,By location,Onsite,9151.28
+Young 2021,2021,By location,Off-site - HPC,1618.848
+Young 2021,2021,By location,Off-site - data centres,144.54
+Young 2021,2021,By location,Off-site - homeworking,447.0
+Young 2021,2021,By use,Data centres,2699.995
+Young 2021,2021,By use,HPC,3796.873
+Young 2021,2021,By use,Network infrastructure,919.8
+Young 2021,2021,By use,End-user devices,3038.0
+Young 2021,2021,By use,AV,848.0
+Young 2021,2021,By use,Printing,59.0
